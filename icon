@@ -1,0 +1,79 @@
+# AntiProcrastination
+
+**Beat the Scroll. Build Your Goals.**
+
+A modern productivity web app for students, built with plain HTML, CSS and JavaScript. No frameworks, no paid APIs, no build tools.
+
+## Features
+
+- Welcome screen and dashboard with today's date, task counts and a daily productivity bar
+- Add, edit, complete and delete tasks, with deadlines and High/Medium/Low priority
+- Pending and completed tasks shown separately; clear completed tasks in one click
+- Pomodoro timer: 25 min focus, 5 min short break, 15 min long break (Start / Pause / Reset), with task selection
+- Motivational quotes, pop-ups when you wander off, and a "Stop scrolling and start working!" button
+- Positive feedback and confetti when you complete tasks
+- Browser notifications for deadlines, focus sessions and breaks
+- Statistics: completion percentage, today's progress, focus sessions, last 7 days chart
+- Daily goals (up to 5)
+- Installable PWA with offline support (service worker)
+- Everything is saved in your browser with `localStorage`
+
+## Files
+
+| File            | Purpose                                   |
+|-----------------|-------------------------------------------|
+| `index.html`    | Page structure                            |
+| `style.css`     | Design and responsive layout              |
+| `script.js`     | All app logic                             |
+| `manifest.json` | PWA settings (name, colors, icons)        |
+| `sw.js`         | Service worker for offline caching        |
+| `icon.svg`      | App icon                                  |
+| `README.md`     | This file                                 |
+
+All files must be in the **same folder**.
+
+## Run locally
+
+Opening `index.html` directly works for most features, but the service worker and
+notifications need a web server. Quick options:
+
+- Python: `python -m http.server 8000` in the project folder, then open http://localhost:8000
+- VS Code: install the "Live Server" extension and click "Go Live"
+
+## Deploy with GitHub Pages
+
+1. Create a GitHub account at https://github.com and sign in.
+2. Click **+ → New repository**. Name it (e.g. `antiprocrastination`), choose **Public**, and click **Create repository**.
+3. Click **uploading an existing file**, then drag in all 7 files.
+   - `index.html` must be at the **top level**, not inside another folder.
+4. Click **Commit changes**.
+5. Go to **Settings → Pages**.
+6. Under **Build and deployment**, set **Source** to **Deploy from a branch**, branch **main**, folder **/ (root)**, then click **Save**.
+7. Wait 1 to 2 minutes and refresh. Your site will be at
+   `https://YOUR-USERNAME.github.io/antiprocrastination/`
+
+## Install as an app
+
+- **Chrome / Edge (desktop and Android):** click the install icon in the address bar, or use the "Install app" button in the Alerts tab.
+- **iPhone / iPad (Safari):** tap Share → Add to Home Screen.
+
+## Notifications: important limitations
+
+- Notifications need your permission (Alerts tab → Enable notifications).
+- Deadlines are checked while the app is **open** (even in a background tab). If you close the tab or app completely, a plain website cannot send new reminders. Truly closed-app reminders need a push server, which is beyond this free, no-backend project.
+- Browsers slow down hidden tabs, so a timer alert may arrive a few seconds late.
+- If you blocked notifications, click the lock icon next to the address bar and allow them again.
+
+## Updating the site
+
+After you change files on GitHub, the service worker may show the old version once. Do a hard refresh (Ctrl+Shift+R / Cmd+Shift+R). To force every visitor to refresh, change `CACHE_NAME` in `sw.js` (for example `v1` to `v2`).
+
+## Tip: PNG icons
+
+Chrome accepts the SVG icon. If you want maximum compatibility, export `icon.svg` as `icon-192.png` and `icon-512.png` (e.g. with https://realfavicongenerator.net) and add them to the `icons` list in `manifest.json`.
+
+## Troubleshooting
+
+- **Page looks unstyled:** file names must be exactly `style.css`, `script.js`, etc. (lowercase) and in the same folder as `index.html`.
+- **Tasks vanished:** localStorage is per browser and per site address. Clearing site data or using a private window removes them.
+- **Install button missing:** it only appears on HTTPS (GitHub Pages) in browsers that support installation.
