@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#100b1c"><title>AntiProcrastination — Beat the Scroll</title>
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="style.css"></head>
+<body><main class="app">
+<header class="top"><div class="brand"><div class="logo">✦</div><div><h1>AntiProcrastination</h1><p>Beat the scroll. Build your goals.</p></div></div><div class="date" id="today"></div></header>
+<section class="hero"><div><h2>Your goals deserve<br><span style="color:#c69aff">more than “one more reel.”</span></h2><p>Choose one meaningful task, focus for a little while, and let small wins add up. <strong>You’ve got this.</strong></p></div><button id="nudgeBtn">✦ I'm getting distracted</button></section>
+<div class="grid"><section class="panel"><div class="panel-head"><h3>☑ Your task list</h3><span class="small muted" id="taskCount">0 tasks</span></div>
+<form id="taskForm"><div class="task-form"><input class="field" id="taskInput" maxlength="100" placeholder="What do you need to get done?" required><button class="primary" type="submit">＋ Add task</button></div><div class="form-extra"><input class="field" type="datetime-local" id="taskDue" aria-label="Due date and time"><select class="field" id="taskPriority"><option value="Normal">Normal priority</option><option value="High">High priority</option><option value="Low">Low priority</option></select></div></form>
+<div class="task-list" id="taskList"></div></section>
+<aside class="right"><section class="panel timer"><div class="timer-label">Focus session</div><div class="clock" id="clock">25:00</div><div class="timer-task" id="timerTask">One task at a time. You can do it.</div><div class="timer-controls"><button class="primary" id="startTimer">▶ Start</button><button id="resetTimer">↺ Reset</button></div><div class="timer-settings"><label for="minutes">Focus minutes</label><input class="field" id="minutes" type="number" min="1" max="180" value="25"><span>min</span></div></section>
+<section class="panel"><div class="panel-head"><h3>✧ Today's progress</h3><span class="small muted" id="progressLabel">0%</span></div><div class="stats"><div class="stat"><strong id="totalStat">0</strong><span>Total tasks</span></div><div class="stat"><strong id="doneStat">0</strong><span>Completed</span></div><div class="stat"><strong id="pendingStat">0</strong><span>Pending</span></div></div><div class="progress"><div id="progressBar"></div></div><div class="small muted" id="progressText">Every completed task is a win.</div></section>
+<section class="panel nudge"><h3>💜 A gentle reminder</h3><p id="quote">You don't need to feel motivated. Just begin with five minutes.</p><button id="quoteBtn">Give me a little push</button></section></aside></div>
+<div class="bottom"><span>🔔 Reminders work while this page is open. Allow notifications for the best experience.</span><button class="linkbtn" id="enableNotifs">Enable notifications</button></div>
+<p class="footer-note">Your tasks stay on this device in this browser. No account needed.</p></main>
+<div class="toast" id="toast"></div>
+<div class="modal-bg" id="modal"><div class="modal"><h3>Hey, come back to what matters 💜</h3><p id="modalText">You have a task waiting. Give it just five minutes.</p><div class="modal-actions"><button class="secondary" id="laterBtn">Remind me in 5 min</button><button class="primary" id="doTaskBtn">Let's do it</button></div></div></div>
+<script src="script.js"></script></body></html>
